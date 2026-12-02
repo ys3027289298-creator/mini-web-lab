@@ -2,5 +2,9 @@
   "name": "mini-web-lab",
   "type": "module",
   "private": true,
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "test": "node --test",
+    "test:worker": "node --test worker/test/worker.test.mjs worker/test/search-scenario.test.mjs",
+    "bench:worker": "node worker/bench/search-report.mjs"
+  }
 }
