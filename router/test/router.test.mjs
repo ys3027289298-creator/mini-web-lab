@@ -53,3 +53,19 @@ test('history 模式取原始路径', async () => {
   await r.go('/users/7');
   assert.equal(r.current.params.id, '7');
 });
+test('匹配忽略 query 与 hash，current.path 保留原始值', async () => {
+  const r = createRouter({ routes });
+  assert.equal(await r.go('#/users/42?tab=1#bio'), true);
+  assert.equal(r.current.route.name, 'user');
+  assert.equal(r.current.path, '/users/42?tab=1#bio');
+});
+test('navigate 接受已解析的路径', async () => {
+  const r = createRouter({ routes });
+  await r.navigate('/users/8');
+  assert.equal(r.current.params.id, '8');
+});
+test('match 暴露给外部用于守卫判断', () => {
+  const r = createRouter({ routes });
+  assert.equal(r.match('/users/3').route.name, 'user');
+  assert.equal(r.match('/nope'), null);
+});
