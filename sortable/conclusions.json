@@ -1,0 +1,298 @@
+{
+  "task": "sortable drag-reorder persistence: index correction / pagination / versioned concurrency / payload choice / replay",
+  "node": "v18.19.1",
+  "generatedBy": "sortable/verify.mjs",
+  "conclusions": [
+    {
+      "id": "index-correction",
+      "rule": "insertAt = (dragDirection === \"down\") ? targetIndex - 1 : targetIndex",
+      "directionAuthority": "direction from pointer deltaY (up/down); index comparison is only the replay fallback",
+      "formulaInWords": "目标索引大于源索引（向下拖）时减一",
+      "worked": {
+        "items": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "from": 0,
+        "targetAnchorIndex": 3,
+        "direction": "down",
+        "uncorrectedInsertAt": 3,
+        "uncorrectedOrder": [
+          "b",
+          "c",
+          "d",
+          "a"
+        ],
+        "correctedInsertAt": 2,
+        "correctedFinalOrder": [
+          "b",
+          "c",
+          "a",
+          "d"
+        ]
+      },
+      "relativeError": 0,
+      "withinTwentyPercent": true
+    },
+    {
+      "id": "cross-page-global-index",
+      "rule": "globalIndex = (page - 1) * pageSize + localIndex; then apply the same removal correction in global coordinates",
+      "criterion": "cross-page handling applies only when the list is really paginated: pageSize > 0 && pageSize < total",
+      "options": [
+        "disable cross-page drag",
+        "recompute global index from target page (implemented)"
+      ],
+      "worked": {
+        "total": 12,
+        "pageSize": 5,
+        "source": {
+          "page": 1,
+          "localIndex": 0,
+          "globalIndex": 0,
+          "item": "a"
+        },
+        "target": {
+          "page": 2,
+          "localIndex": 2,
+          "globalAnchorIndex": 7,
+          "item": "h",
+          "placement": "before"
+        },
+        "correctedGlobalInsertAt": 6,
+        "finalGlobalOrder": [
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "a",
+          "h",
+          "i",
+          "j",
+          "k",
+          "l"
+        ],
+        "targetPageAfterRefresh": {
+          "page": 2,
+          "items": [
+            "g",
+            "a",
+            "h",
+            "i",
+            "j"
+          ]
+        }
+      },
+      "pageOnlySubmissionProblem": {
+        "currentPageIds": 5,
+        "globalIds": 12,
+        "pageOnlyBytes": 63,
+        "globalBytes": 91,
+        "note": "只提交当前页顺序时载荷只含 5/12 个 id；整份替换会丢掉其余 7 项的位置。正确提交 moveAcrossPages 产出的 12 项全局顺序。"
+      },
+      "disabledPolicy": {
+        "ok": false,
+        "reason": "cross_page_disabled"
+      },
+      "relativeError": 0,
+      "withinTwentyPercent": true
+    },
+    {
+      "id": "concurrency-version-check",
+      "mechanism": "every order commit carries baseVersion; server accepts only when baseVersion === currentVersion, then increments version; mismatch returns conflict + refresh signal and writes nothing",
+      "timeline": [
+        {
+          "actor": "A",
+          "baseVersion": 0,
+          "action": "drag a -> before h (cross-page)",
+          "result": "accepted",
+          "version": 1
+        },
+        {
+          "actor": "B",
+          "baseVersion": 0,
+          "action": "drag j -> before b (cross-page)",
+          "result": "conflict",
+          "currentVersion": 1,
+          "writeApplied": false
+        },
+        {
+          "actor": "B",
+          "baseVersion": 1,
+          "action": "refresh then redo on latest order",
+          "result": "accepted",
+          "version": 2
+        }
+      ],
+      "bothUsersSeeSuccessBug": "closed: B's stale commit returns ok:false with shouldRefresh=true instead of silently overwriting A",
+      "relativeError": 0,
+      "withinTwentyPercent": true
+    }
+  ],
+  "strategy": {
+    "workload": {
+      "size": 12,
+      "idScheme": "item_0000",
+      "moveCount": 3
+    },
+    "measured": [
+      {
+        "kind": "full-order",
+        "perRequestBytes": 187,
+        "requestCount": 3,
+        "totalBytes": 561,
+        "conflict": {
+          "kind": "full-order",
+          "requestsPerSequence": 1,
+          "versionChecksPerCommit": 1,
+          "atomicWrite": true,
+          "intermediateStates": false,
+          "sequenceRequired": false,
+          "partialFailureRecovery": "none",
+          "conflictGranularity": "whole-gesture",
+          "score": 1
+        }
+      },
+      {
+        "kind": "pairwise-move",
+        "perRequestBytes": 81,
+        "requestCount": 3,
+        "totalBytes": 243,
+        "conflict": {
+          "kind": "pairwise-move",
+          "requestsPerSequence": 3,
+          "versionChecksPerCommit": 1,
+          "atomicWrite": false,
+          "intermediateStates": true,
+          "sequenceRequired": true,
+          "partialFailureRecovery": "compensate-or-rebase",
+          "conflictGranularity": "per-move",
+          "score": 0.25
+        }
+      }
+    ],
+    "sizeCurve": [
+      {
+        "size": 12,
+        "fullOrderBytes": 187,
+        "moveBytes": 81
+      },
+      {
+        "size": 50,
+        "fullOrderBytes": 643,
+        "moveBytes": 81
+      },
+      {
+        "size": 200,
+        "fullOrderBytes": 2443,
+        "moveBytes": 81
+      },
+      {
+        "size": 1000,
+        "fullOrderBytes": 12043,
+        "moveBytes": 81
+      }
+    ],
+    "ranking": [
+      {
+        "kind": "full-order",
+        "score": 0.6,
+        "volumeScore": 0,
+        "conflictScore": 1,
+        "totalBytes": 561
+      },
+      {
+        "kind": "pairwise-move",
+        "score": 0.38,
+        "volumeScore": 0.57,
+        "conflictScore": 0.25,
+        "totalBytes": 243
+      }
+    ],
+    "chosen": "full-order",
+    "decisionReason": "加权分最高（体积权重 0.4、冲突权重 0.6）",
+    "weights": {
+      "volume": 0.4,
+      "conflict": 0.6
+    },
+    "timing": {
+      "on-release": {
+        "requests": 1,
+        "realtime": false,
+        "versionIncrements": 1,
+        "conflictWindow": "baseVersion 从加载/上次刷新持有到松手提交，窗口覆盖整个拖拽手势"
+      },
+      "every-event": {
+        "requests": 12,
+        "realtime": true,
+        "versionIncrements": 12,
+        "conflictWindow": "每次移动事件都提交，请求密集；版本号连续递增，客户端必须逐笔回写新版本"
+      }
+    },
+    "note": "默认权重冲突安全优先；规范场景（12 项、3 次拖动）选 full-order：单请求 187B、3 请求共 561B，一次版本校验+原子替换、无中间态。pairwise 单请求 81B，在 N 很大或纯体积权重/预算闸下更优。"
+  },
+  "replay": {
+    "narrativeSequence": [
+      {
+        "from": 0,
+        "to": 3
+      },
+      {
+        "from": 2,
+        "to": 6
+      },
+      {
+        "from": 5,
+        "to": 1
+      },
+      {
+        "from": 7,
+        "to": 4
+      },
+      {
+        "from": 1,
+        "to": 1
+      }
+    ],
+    "narrativeFinalOrder": [
+      "b",
+      "a",
+      "c",
+      "d",
+      "h",
+      "e",
+      "f",
+      "g",
+      "i",
+      "j",
+      "k",
+      "l"
+    ],
+    "twiceIdentical": true,
+    "fuzzSequences": 200,
+    "fuzzTwiceIdentical": true,
+    "idLogFinalOrder": [
+      "b",
+      "d",
+      "e",
+      "f",
+      "g",
+      "a",
+      "h",
+      "i",
+      "c",
+      "j",
+      "l",
+      "k"
+    ],
+    "idLogTwiceIdentical": true
+  },
+  "checks": {
+    "total": 22,
+    "failed": 0,
+    "failures": []
+  }
+}
