@@ -1,0 +1,218 @@
+{
+  "task": "tech blog code blocks: escape timing / shared escape rules / paste sanitization / plain-text copy / viewport fold",
+  "node": "v18.19.1",
+  "generatedBy": "codeblock/verify.mjs",
+  "conclusions": [
+    {
+      "id": "escape-before-concat",
+      "rule": "escapedAngleBracketCount(render(tokenize(code))) === angleBracketCount(code)",
+      "timing": "escape runs on each token.text before it is concatenated into the span template",
+      "formulaInWords": "输出里被转义的尖括号数量等于输入里的尖括号数量，不新增也不减少",
+      "counterexample": "只在客户端转义：服务端拼接原文，浏览器把第一个 </script> 当成正文结束，整页白屏",
+      "rows": [
+        {
+          "code": "const s = \"</script><div>\";",
+          "inputAngles": 4,
+          "outputEscapedAngles": 4,
+          "delta": 0,
+          "relativeError": 0,
+          "strayRawAngles": 0,
+          "html": "<span class=\"tok-plain\">const</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">s</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">=</span><span class=\"tok-plain\"> </span><span class=\"tok-string\">&quot;&lt;/script&gt;&lt;div&gt;&quot;</span><span class=\"tok-plain\">;</span>"
+        },
+        {
+          "code": "</pre></code></body></html>",
+          "inputAngles": 8,
+          "outputEscapedAngles": 8,
+          "delta": 0,
+          "relativeError": 0,
+          "strayRawAngles": 0,
+          "html": "<span class=\"tok-plain\">&lt;</span><span class=\"tok-plain\">/</span><span class=\"tok-plain\">pre</span><span class=\"tok-plain\">&gt;</span><span class=\"tok-plain\">&lt;</span><span class=\"tok-plain\">/</span><span class=\"tok-plain\">code</span><span class=\"tok-plain\">&gt;</span><span class=\"tok-plain\">&lt;</span><span class=\"tok-plain\">/</span><span class=\"tok-plain\">body</span><span class=\"tok-plain\">&gt;</span><span class=\"tok-plain\">&lt;</span><span class=\"tok-plain\">/</span><span class=\"tok-plain\">html</span><span class=\"tok-plain\">&gt;</span>"
+        },
+        {
+          "code": "<img src=x onerror=alert(1)>",
+          "inputAngles": 2,
+          "outputEscapedAngles": 2,
+          "delta": 0,
+          "relativeError": 0,
+          "strayRawAngles": 0,
+          "html": "<span class=\"tok-plain\">&lt;</span><span class=\"tok-plain\">img</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">src</span><span class=\"tok-plain\">=</span><span class=\"tok-plain\">x</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">onerror</span><span class=\"tok-plain\">=</span><span class=\"tok-plain\">alert</span><span class=\"tok-plain\">(</span><span class=\"tok-plain\">1</span><span class=\"tok-plain\">)</span><span class=\"tok-plain\">&gt;</span>"
+        },
+        {
+          "code": "if (a < b && c > d) { x(); }",
+          "inputAngles": 2,
+          "outputEscapedAngles": 2,
+          "delta": 0,
+          "relativeError": 0,
+          "strayRawAngles": 0,
+          "html": "<span class=\"tok-plain\">if</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">(</span><span class=\"tok-plain\">a</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">&lt;</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">b</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">&amp;</span><span class=\"tok-plain\">&amp;</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">c</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">&gt;</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">d</span><span class=\"tok-plain\">)</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">{</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">x</span><span class=\"tok-plain\">(</span><span class=\"tok-plain\">)</span><span class=\"tok-plain\">;</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">}</span>"
+        },
+        {
+          "code": "const re = /<\\/script>/i;",
+          "inputAngles": 2,
+          "outputEscapedAngles": 2,
+          "delta": 0,
+          "relativeError": 0,
+          "strayRawAngles": 0,
+          "html": "<span class=\"tok-plain\">const</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">re</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">=</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">/</span><span class=\"tok-plain\">&lt;</span><span class=\"tok-plain\">&#92;</span><span class=\"tok-plain\">/</span><span class=\"tok-plain\">script</span><span class=\"tok-plain\">&gt;</span><span class=\"tok-plain\">/</span><span class=\"tok-plain\">i</span><span class=\"tok-plain\">;</span>"
+        },
+        {
+          "code": "const t = `<b>${1 < 2}</b>`;",
+          "inputAngles": 5,
+          "outputEscapedAngles": 5,
+          "delta": 0,
+          "relativeError": 0,
+          "strayRawAngles": 0,
+          "html": "<span class=\"tok-plain\">const</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">t</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">=</span><span class=\"tok-plain\"> </span><span class=\"tok-string\">`&lt;b&gt;${1 &lt; 2}&lt;/b&gt;`</span><span class=\"tok-plain\">;</span>"
+        },
+        {
+          "code": "<!-- 注释 -->",
+          "inputAngles": 2,
+          "outputEscapedAngles": 2,
+          "delta": 0,
+          "relativeError": 0,
+          "strayRawAngles": 0,
+          "html": "<span class=\"tok-plain\">&lt;</span><span class=\"tok-plain\">!</span><span class=\"tok-plain\">-</span><span class=\"tok-plain\">-</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">注</span><span class=\"tok-plain\">释</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">-</span><span class=\"tok-plain\">-</span><span class=\"tok-plain\">&gt;</span>"
+        },
+        {
+          "code": "f(\"\\\\\", '\"')",
+          "inputAngles": 0,
+          "outputEscapedAngles": 0,
+          "delta": 0,
+          "relativeError": 0,
+          "strayRawAngles": 0,
+          "html": "<span class=\"tok-plain\">f</span><span class=\"tok-plain\">(</span><span class=\"tok-string\">&quot;&#92;&#92;&quot;</span><span class=\"tok-plain\">,</span><span class=\"tok-plain\"> </span><span class=\"tok-string\">&#39;&quot;&#39;</span><span class=\"tok-plain\">)</span>"
+        },
+        {
+          "code": "plain text with no angles",
+          "inputAngles": 0,
+          "outputEscapedAngles": 0,
+          "delta": 0,
+          "relativeError": 0,
+          "strayRawAngles": 0,
+          "html": "<span class=\"tok-plain\">plain</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">text</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">with</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">no</span><span class=\"tok-plain\"> </span><span class=\"tok-plain\">angles</span>"
+        },
+        {
+          "code": "",
+          "inputAngles": 0,
+          "outputEscapedAngles": 0,
+          "delta": 0,
+          "relativeError": 0,
+          "strayRawAngles": 0,
+          "html": ""
+        }
+      ],
+      "maxRelativeError": 0,
+      "withinTwentyPercent": true
+    },
+    {
+      "id": "single-escape-implementation",
+      "rule": "server and client both call the same render function reference imported from highlight/src/escape.mjs",
+      "defect": "the old client-side renderer escaped a different set (missing backslash); backslash opens escape sequences in template-literal / inline-script contexts",
+      "rows": [
+        {
+          "code": "const s = \"</script><div>\";",
+          "serverEqualsClient": true,
+          "twiceIdentical": true
+        },
+        {
+          "code": "</pre></code></body></html>",
+          "serverEqualsClient": true,
+          "twiceIdentical": true
+        },
+        {
+          "code": "<img src=x onerror=alert(1)>",
+          "serverEqualsClient": true,
+          "twiceIdentical": true
+        },
+        {
+          "code": "if (a < b && c > d) { x(); }",
+          "serverEqualsClient": true,
+          "twiceIdentical": true
+        },
+        {
+          "code": "const re = /<\\/script>/i;",
+          "serverEqualsClient": true,
+          "twiceIdentical": true
+        },
+        {
+          "code": "const t = `<b>${1 < 2}</b>`;",
+          "serverEqualsClient": true,
+          "twiceIdentical": true
+        },
+        {
+          "code": "<!-- 注释 -->",
+          "serverEqualsClient": true,
+          "twiceIdentical": true
+        },
+        {
+          "code": "f(\"\\\\\", '\"')",
+          "serverEqualsClient": true,
+          "twiceIdentical": true
+        },
+        {
+          "code": "plain text with no angles",
+          "serverEqualsClient": true,
+          "twiceIdentical": true
+        },
+        {
+          "code": "",
+          "serverEqualsClient": true,
+          "twiceIdentical": true
+        }
+      ],
+      "fuzzCases": 200,
+      "fuzzFailures": 0,
+      "deterministic": true,
+      "withinTwentyPercent": true
+    },
+    {
+      "id": "paste-strip-style-keep-indent",
+      "rule": "strip style/class/id/on* attributes and non-allowlisted tags; keep text nodes byte-for-byte (newlines and indentation untouched)",
+      "criterion": "indentation is part of code semantics, so it outranks byte-size reduction when deciding what to keep",
+      "externalResourcesDropped": [
+        "https://blocked.example/bg.png"
+      ],
+      "beforeLines": 6,
+      "afterLines": 6,
+      "prefixMismatchLines": 0,
+      "relativeError": 0,
+      "withinTwentyPercent": true,
+      "cleanedHtml": "\n<pre><code>function f(a) {\n  if (a < 0) {\n    return -a;\n  }\n  return a;\n}</code></pre>\n"
+    },
+    {
+      "id": "copy-and-fold",
+      "copyRule": "plain text is generated from the raw code (never from rendered HTML); line numbers are stripped per line",
+      "copyPayloadKeys": [
+        "text/plain"
+      ],
+      "copiedMatchesSource": true,
+      "foldRule": "visibleLines = floor(viewportHeight / lineHeight) * screens; default screens = 2",
+      "viewportHeight": 800,
+      "lineHeight": 20,
+      "screens": 2,
+      "visibleLines": 80,
+      "totalLines": 300,
+      "hiddenLines": 220,
+      "withinTwentyPercent": true
+    }
+  ],
+  "strategy": {
+    "scores": {
+      "escape-before-concat": {
+        "complexity": 1,
+        "safetyLeaks": 0
+      },
+      "text-node-insertion": {
+        "complexity": 4,
+        "safetyLeaks": 0
+      }
+    },
+    "chosen": "escape-before-concat",
+    "reason": "两个路径泄漏数相同，字符串路径只需一个纯函数即可同时覆盖服务端与客户端，复杂度更低"
+  },
+  "checks": {
+    "total": 259,
+    "failed": 0,
+    "failures": []
+  }
+}
