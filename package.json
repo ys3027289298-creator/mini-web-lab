@@ -2,5 +2,9 @@
   "name": "mini-web-lab",
   "type": "module",
   "private": true,
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "test": "node --test",
+    "verify:theme": "node theme/bench/theme-audit.mjs",
+    "conclusions:theme": "node theme/bench/write-conclusions.mjs"
+  }
 }

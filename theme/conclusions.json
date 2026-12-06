@@ -1,0 +1,2599 @@
+{
+  "phases": {
+    "before": "早期：变量 + 写死混用",
+    "consolidated": "收拢后：全部 token 化",
+    "final": "收拢 + 修对比度"
+  },
+  "coverage": {
+    "before": {
+      "light": {
+        "total": 36,
+        "tokenized": 12,
+        "hardcoded": 24,
+        "ratio": 0.3333333333333333,
+        "sitesByFile": {
+          "app.css": {
+            "total": 8,
+            "tokenized": 4,
+            "ratio": 0.5
+          },
+          "button.css": {
+            "total": 5,
+            "tokenized": 3,
+            "ratio": 0.6
+          },
+          "card.css": {
+            "total": 10,
+            "tokenized": 3,
+            "ratio": 0.3
+          },
+          "form.css": {
+            "total": 9,
+            "tokenized": 2,
+            "ratio": 0.2222222222222222
+          },
+          "tooltip.css": {
+            "total": 4,
+            "tokenized": 0,
+            "ratio": 0
+          }
+        }
+      },
+      "dark": {
+        "total": 36,
+        "tokenized": 12,
+        "hardcoded": 24,
+        "ratio": 0.3333333333333333,
+        "sitesByFile": {
+          "app.css": {
+            "total": 8,
+            "tokenized": 4,
+            "ratio": 0.5
+          },
+          "button.css": {
+            "total": 5,
+            "tokenized": 3,
+            "ratio": 0.6
+          },
+          "card.css": {
+            "total": 10,
+            "tokenized": 3,
+            "ratio": 0.3
+          },
+          "form.css": {
+            "total": 9,
+            "tokenized": 2,
+            "ratio": 0.2222222222222222
+          },
+          "tooltip.css": {
+            "total": 4,
+            "tokenized": 0,
+            "ratio": 0
+          }
+        }
+      }
+    },
+    "consolidated": {
+      "light": {
+        "total": 36,
+        "tokenized": 36,
+        "hardcoded": 0,
+        "ratio": 1,
+        "sitesByFile": {
+          "app.css": {
+            "total": 8,
+            "tokenized": 8,
+            "ratio": 1
+          },
+          "button.css": {
+            "total": 5,
+            "tokenized": 5,
+            "ratio": 1
+          },
+          "card.css": {
+            "total": 10,
+            "tokenized": 10,
+            "ratio": 1
+          },
+          "form.css": {
+            "total": 9,
+            "tokenized": 9,
+            "ratio": 1
+          },
+          "tooltip.css": {
+            "total": 4,
+            "tokenized": 4,
+            "ratio": 1
+          }
+        }
+      },
+      "dark": {
+        "total": 36,
+        "tokenized": 36,
+        "hardcoded": 0,
+        "ratio": 1,
+        "sitesByFile": {
+          "app.css": {
+            "total": 8,
+            "tokenized": 8,
+            "ratio": 1
+          },
+          "button.css": {
+            "total": 5,
+            "tokenized": 5,
+            "ratio": 1
+          },
+          "card.css": {
+            "total": 10,
+            "tokenized": 10,
+            "ratio": 1
+          },
+          "form.css": {
+            "total": 9,
+            "tokenized": 9,
+            "ratio": 1
+          },
+          "tooltip.css": {
+            "total": 4,
+            "tokenized": 4,
+            "ratio": 1
+          }
+        }
+      }
+    },
+    "final": {
+      "light": {
+        "total": 36,
+        "tokenized": 36,
+        "hardcoded": 0,
+        "ratio": 1,
+        "sitesByFile": {
+          "app.css": {
+            "total": 8,
+            "tokenized": 8,
+            "ratio": 1
+          },
+          "button.css": {
+            "total": 5,
+            "tokenized": 5,
+            "ratio": 1
+          },
+          "card.css": {
+            "total": 10,
+            "tokenized": 10,
+            "ratio": 1
+          },
+          "form.css": {
+            "total": 9,
+            "tokenized": 9,
+            "ratio": 1
+          },
+          "tooltip.css": {
+            "total": 4,
+            "tokenized": 4,
+            "ratio": 1
+          }
+        }
+      },
+      "dark": {
+        "total": 36,
+        "tokenized": 36,
+        "hardcoded": 0,
+        "ratio": 1,
+        "sitesByFile": {
+          "app.css": {
+            "total": 8,
+            "tokenized": 8,
+            "ratio": 1
+          },
+          "button.css": {
+            "total": 5,
+            "tokenized": 5,
+            "ratio": 1
+          },
+          "card.css": {
+            "total": 10,
+            "tokenized": 10,
+            "ratio": 1
+          },
+          "form.css": {
+            "total": 9,
+            "tokenized": 9,
+            "ratio": 1
+          },
+          "tooltip.css": {
+            "total": 4,
+            "tokenized": 4,
+            "ratio": 1
+          }
+        }
+      }
+    },
+    "gate": 0.95,
+    "gatePassed": true
+  },
+  "contrast": {
+    "before": {
+      "light": {
+        "checks": [
+          {
+            "selector": "body",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#ffffff",
+            "ratio": 17.74,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".hero",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#ffffff",
+            "ratio": 17.74,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".hero-title",
+            "fontSize": 28,
+            "fg": "#949494",
+            "bg": "#ffffff",
+            "ratio": 3.03,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "selector": ".promo",
+            "fontSize": 14,
+            "fg": "#6b7280",
+            "bg": "#ffffff",
+            "ratio": 4.83,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".btn",
+            "fontSize": 16,
+            "fg": "#ffffff",
+            "bg": "#2563eb",
+            "ratio": 5.17,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".btn-ghost",
+            "fontSize": 16,
+            "fg": "#2563eb",
+            "bg": "#ffffff",
+            "ratio": 5.17,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#f3f4f6",
+            "ratio": 16.12,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-sub",
+            "fontSize": 14,
+            "fg": "#4b5563",
+            "bg": "#f3f4f6",
+            "ratio": 6.87,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-legend",
+            "fontSize": 13,
+            "fg": "#2563eb",
+            "bg": "#f3f4f6",
+            "ratio": 4.7,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-foot",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#e5e7eb",
+            "ratio": 14.33,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".chip",
+            "fontSize": 13,
+            "fg": "#1e40af",
+            "bg": "#e5e7eb",
+            "ratio": 7.05,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".input",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#ffffff",
+            "ratio": 17.74,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".label",
+            "fontSize": 12,
+            "fg": "#5b6472",
+            "bg": "#f3f4f6",
+            "ratio": 5.44,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".error",
+            "fontSize": 13,
+            "fg": "#b91c1c",
+            "bg": "#ffffff",
+            "ratio": 6.47,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".error-box",
+            "fontSize": 16,
+            "fg": "#991b1b",
+            "bg": "#fee2e2",
+            "ratio": 6.8,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".tooltip",
+            "fontSize": 13,
+            "fg": "#374151",
+            "bg": "#93c5fd",
+            "ratio": 5.72,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".tag",
+            "fontSize": 12,
+            "fg": "#0f172a",
+            "bg": "#93c5fd",
+            "ratio": 9.9,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "unresolvedCount": 0,
+        "checkCount": 17,
+        "pairCount": 15,
+        "passCount": 17,
+        "failureCount": 0,
+        "failures": []
+      },
+      "dark": {
+        "checks": [
+          {
+            "selector": "body",
+            "fontSize": 16,
+            "fg": "#f4f6fa",
+            "bg": "#0f1115",
+            "ratio": 17.47,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".hero",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#ffffff",
+            "ratio": 17.74,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".hero-title",
+            "fontSize": 28,
+            "fg": "#949494",
+            "bg": "#0f1115",
+            "ratio": 6.23,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "selector": ".promo",
+            "fontSize": 14,
+            "fg": "#6b7280",
+            "bg": "#0f1115",
+            "ratio": 3.91,
+            "required": 4.5,
+            "pass": false
+          },
+          {
+            "selector": ".btn",
+            "fontSize": 16,
+            "fg": "#ffffff",
+            "bg": "#60a5fa",
+            "ratio": 2.54,
+            "required": 4.5,
+            "pass": false
+          },
+          {
+            "selector": ".btn-ghost",
+            "fontSize": 16,
+            "fg": "#60a5fa",
+            "bg": "#0f1115",
+            "ratio": 7.43,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#1a1d23",
+            "ratio": 1.05,
+            "required": 4.5,
+            "pass": false
+          },
+          {
+            "selector": ".card-sub",
+            "fontSize": 14,
+            "fg": "#4b5563",
+            "bg": "#1a1d23",
+            "ratio": 2.23,
+            "required": 4.5,
+            "pass": false
+          },
+          {
+            "selector": ".card-legend",
+            "fontSize": 13,
+            "fg": "#2563eb",
+            "bg": "#1a1d23",
+            "ratio": 3.27,
+            "required": 4.5,
+            "pass": false
+          },
+          {
+            "selector": ".card-foot",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#e5e7eb",
+            "ratio": 14.33,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".chip",
+            "fontSize": 13,
+            "fg": "#1e40af",
+            "bg": "#e5e7eb",
+            "ratio": 7.05,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".input",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#ffffff",
+            "ratio": 17.74,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".label",
+            "fontSize": 12,
+            "fg": "#5b6472",
+            "bg": "#1a1d23",
+            "ratio": 2.82,
+            "required": 4.5,
+            "pass": false
+          },
+          {
+            "selector": ".error",
+            "fontSize": 13,
+            "fg": "#b91c1c",
+            "bg": "#0f1115",
+            "ratio": 2.92,
+            "required": 4.5,
+            "pass": false
+          },
+          {
+            "selector": ".error-box",
+            "fontSize": 16,
+            "fg": "#991b1b",
+            "bg": "#fee2e2",
+            "ratio": 6.8,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".tooltip",
+            "fontSize": 13,
+            "fg": "#374151",
+            "bg": "#93c5fd",
+            "ratio": 5.72,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".tag",
+            "fontSize": 12,
+            "fg": "#0f172a",
+            "bg": "#93c5fd",
+            "ratio": 9.9,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "unresolvedCount": 0,
+        "checkCount": 17,
+        "pairCount": 16,
+        "passCount": 10,
+        "failureCount": 7,
+        "failures": [
+          {
+            "selector": ".promo",
+            "fg": "#6b7280",
+            "bg": "#0f1115",
+            "fontSize": 14,
+            "ratio": 3.91,
+            "required": 4.5
+          },
+          {
+            "selector": ".btn",
+            "fg": "#ffffff",
+            "bg": "#60a5fa",
+            "fontSize": 16,
+            "ratio": 2.54,
+            "required": 4.5
+          },
+          {
+            "selector": ".card",
+            "fg": "#111827",
+            "bg": "#1a1d23",
+            "fontSize": 16,
+            "ratio": 1.05,
+            "required": 4.5
+          },
+          {
+            "selector": ".card-sub",
+            "fg": "#4b5563",
+            "bg": "#1a1d23",
+            "fontSize": 14,
+            "ratio": 2.23,
+            "required": 4.5
+          },
+          {
+            "selector": ".card-legend",
+            "fg": "#2563eb",
+            "bg": "#1a1d23",
+            "fontSize": 13,
+            "ratio": 3.27,
+            "required": 4.5
+          },
+          {
+            "selector": ".label",
+            "fg": "#5b6472",
+            "bg": "#1a1d23",
+            "fontSize": 12,
+            "ratio": 2.82,
+            "required": 4.5
+          },
+          {
+            "selector": ".error",
+            "fg": "#b91c1c",
+            "bg": "#0f1115",
+            "fontSize": 13,
+            "ratio": 2.92,
+            "required": 4.5
+          }
+        ]
+      }
+    },
+    "consolidated": {
+      "light": {
+        "checks": [
+          {
+            "selector": "body",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#ffffff",
+            "ratio": 17.74,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".hero",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#ffffff",
+            "ratio": 17.74,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".hero-title",
+            "fontSize": 28,
+            "fg": "#949494",
+            "bg": "#ffffff",
+            "ratio": 3.03,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "selector": ".promo",
+            "fontSize": 14,
+            "fg": "#6b7280",
+            "bg": "#ffffff",
+            "ratio": 4.83,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".btn",
+            "fontSize": 16,
+            "fg": "#ffffff",
+            "bg": "#2563eb",
+            "ratio": 5.17,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".btn-ghost",
+            "fontSize": 16,
+            "fg": "#2563eb",
+            "bg": "#ffffff",
+            "ratio": 5.17,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#f3f4f6",
+            "ratio": 16.12,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-sub",
+            "fontSize": 14,
+            "fg": "#6b7280",
+            "bg": "#f3f4f6",
+            "ratio": 4.39,
+            "required": 4.5,
+            "pass": false
+          },
+          {
+            "selector": ".card-legend",
+            "fontSize": 13,
+            "fg": "#2563eb",
+            "bg": "#f3f4f6",
+            "ratio": 4.7,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-foot",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#e5e7eb",
+            "ratio": 14.33,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".chip",
+            "fontSize": 13,
+            "fg": "#2563eb",
+            "bg": "#e5e7eb",
+            "ratio": 4.17,
+            "required": 4.5,
+            "pass": false
+          },
+          {
+            "selector": ".input",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#ffffff",
+            "ratio": 17.74,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".label",
+            "fontSize": 12,
+            "fg": "#5b6472",
+            "bg": "#f3f4f6",
+            "ratio": 5.44,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".error",
+            "fontSize": 13,
+            "fg": "#b91c1c",
+            "bg": "#ffffff",
+            "ratio": 6.47,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".error-box",
+            "fontSize": 16,
+            "fg": "#991b1b",
+            "bg": "#fee2e2",
+            "ratio": 6.8,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".tooltip",
+            "fontSize": 13,
+            "fg": "#5b6472",
+            "bg": "#93c5fd",
+            "ratio": 3.32,
+            "required": 4.5,
+            "pass": false
+          },
+          {
+            "selector": ".tag",
+            "fontSize": 12,
+            "fg": "#0f172a",
+            "bg": "#93c5fd",
+            "ratio": 9.9,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "unresolvedCount": 0,
+        "checkCount": 17,
+        "pairCount": 15,
+        "passCount": 14,
+        "failureCount": 3,
+        "failures": [
+          {
+            "selector": ".card-sub",
+            "fg": "#6b7280",
+            "bg": "#f3f4f6",
+            "fontSize": 14,
+            "ratio": 4.39,
+            "required": 4.5
+          },
+          {
+            "selector": ".chip",
+            "fg": "#2563eb",
+            "bg": "#e5e7eb",
+            "fontSize": 13,
+            "ratio": 4.17,
+            "required": 4.5
+          },
+          {
+            "selector": ".tooltip",
+            "fg": "#5b6472",
+            "bg": "#93c5fd",
+            "fontSize": 13,
+            "ratio": 3.32,
+            "required": 4.5
+          }
+        ]
+      },
+      "dark": {
+        "checks": [
+          {
+            "selector": "body",
+            "fontSize": 16,
+            "fg": "#f4f6fa",
+            "bg": "#0f1115",
+            "ratio": 17.47,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".hero",
+            "fontSize": 16,
+            "fg": "#f4f6fa",
+            "bg": "#0f1115",
+            "ratio": 17.47,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".hero-title",
+            "fontSize": 28,
+            "fg": "#a7b0bd",
+            "bg": "#0f1115",
+            "ratio": 8.63,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "selector": ".promo",
+            "fontSize": 14,
+            "fg": "#8b95a5",
+            "bg": "#0f1115",
+            "ratio": 6.24,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".btn",
+            "fontSize": 16,
+            "fg": "#0b1020",
+            "bg": "#60a5fa",
+            "ratio": 7.45,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".btn-ghost",
+            "fontSize": 16,
+            "fg": "#60a5fa",
+            "bg": "#0f1115",
+            "ratio": 7.43,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card",
+            "fontSize": 16,
+            "fg": "#f4f6fa",
+            "bg": "#1a1d23",
+            "ratio": 15.6,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-sub",
+            "fontSize": 14,
+            "fg": "#8b95a5",
+            "bg": "#1a1d23",
+            "ratio": 5.58,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-legend",
+            "fontSize": 13,
+            "fg": "#60a5fa",
+            "bg": "#1a1d23",
+            "ratio": 6.64,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-foot",
+            "fontSize": 16,
+            "fg": "#f4f6fa",
+            "bg": "#232830",
+            "ratio": 13.69,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".chip",
+            "fontSize": 13,
+            "fg": "#60a5fa",
+            "bg": "#232830",
+            "ratio": 5.83,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".input",
+            "fontSize": 16,
+            "fg": "#f4f6fa",
+            "bg": "#0f1115",
+            "ratio": 17.47,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".label",
+            "fontSize": 12,
+            "fg": "#a3adbb",
+            "bg": "#1a1d23",
+            "ratio": 7.44,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".error",
+            "fontSize": 13,
+            "fg": "#f87171",
+            "bg": "#0f1115",
+            "ratio": 6.83,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".error-box",
+            "fontSize": 16,
+            "fg": "#fecaca",
+            "bg": "#7f1d1d",
+            "ratio": 6.93,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".tooltip",
+            "fontSize": 13,
+            "fg": "#a3adbb",
+            "bg": "#1e3a8a",
+            "ratio": 4.56,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".tag",
+            "fontSize": 12,
+            "fg": "#dbeafe",
+            "bg": "#1e3a8a",
+            "ratio": 8.49,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "unresolvedCount": 0,
+        "checkCount": 17,
+        "pairCount": 15,
+        "passCount": 17,
+        "failureCount": 0,
+        "failures": []
+      }
+    },
+    "final": {
+      "light": {
+        "checks": [
+          {
+            "selector": "body",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#ffffff",
+            "ratio": 17.74,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".hero",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#ffffff",
+            "ratio": 17.74,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".hero-title",
+            "fontSize": 28,
+            "fg": "#949494",
+            "bg": "#ffffff",
+            "ratio": 3.03,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "selector": ".promo",
+            "fontSize": 14,
+            "fg": "#6b7280",
+            "bg": "#ffffff",
+            "ratio": 4.83,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".btn",
+            "fontSize": 16,
+            "fg": "#ffffff",
+            "bg": "#2563eb",
+            "ratio": 5.17,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".btn-ghost",
+            "fontSize": 16,
+            "fg": "#2563eb",
+            "bg": "#ffffff",
+            "ratio": 5.17,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#f3f4f6",
+            "ratio": 16.12,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-sub",
+            "fontSize": 14,
+            "fg": "#5b6472",
+            "bg": "#f3f4f6",
+            "ratio": 5.44,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-legend",
+            "fontSize": 13,
+            "fg": "#2563eb",
+            "bg": "#f3f4f6",
+            "ratio": 4.7,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-foot",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#e5e7eb",
+            "ratio": 14.33,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".chip",
+            "fontSize": 13,
+            "fg": "#1d4ed8",
+            "bg": "#e5e7eb",
+            "ratio": 5.41,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".input",
+            "fontSize": 16,
+            "fg": "#111827",
+            "bg": "#ffffff",
+            "ratio": 17.74,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".label",
+            "fontSize": 12,
+            "fg": "#5b6472",
+            "bg": "#f3f4f6",
+            "ratio": 5.44,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".error",
+            "fontSize": 13,
+            "fg": "#b91c1c",
+            "bg": "#ffffff",
+            "ratio": 6.47,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".error-box",
+            "fontSize": 16,
+            "fg": "#991b1b",
+            "bg": "#fee2e2",
+            "ratio": 6.8,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".tooltip",
+            "fontSize": 13,
+            "fg": "#0f172a",
+            "bg": "#93c5fd",
+            "ratio": 9.9,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".tag",
+            "fontSize": 12,
+            "fg": "#0f172a",
+            "bg": "#93c5fd",
+            "ratio": 9.9,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "unresolvedCount": 0,
+        "checkCount": 17,
+        "pairCount": 13,
+        "passCount": 17,
+        "failureCount": 0,
+        "failures": []
+      },
+      "dark": {
+        "checks": [
+          {
+            "selector": "body",
+            "fontSize": 16,
+            "fg": "#f4f6fa",
+            "bg": "#0f1115",
+            "ratio": 17.47,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".hero",
+            "fontSize": 16,
+            "fg": "#f4f6fa",
+            "bg": "#0f1115",
+            "ratio": 17.47,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".hero-title",
+            "fontSize": 28,
+            "fg": "#a7b0bd",
+            "bg": "#0f1115",
+            "ratio": 8.63,
+            "required": 3,
+            "pass": true
+          },
+          {
+            "selector": ".promo",
+            "fontSize": 14,
+            "fg": "#8b95a5",
+            "bg": "#0f1115",
+            "ratio": 6.24,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".btn",
+            "fontSize": 16,
+            "fg": "#0b1020",
+            "bg": "#60a5fa",
+            "ratio": 7.45,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".btn-ghost",
+            "fontSize": 16,
+            "fg": "#60a5fa",
+            "bg": "#0f1115",
+            "ratio": 7.43,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card",
+            "fontSize": 16,
+            "fg": "#f4f6fa",
+            "bg": "#1a1d23",
+            "ratio": 15.6,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-sub",
+            "fontSize": 14,
+            "fg": "#a3adbb",
+            "bg": "#1a1d23",
+            "ratio": 7.44,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-legend",
+            "fontSize": 13,
+            "fg": "#60a5fa",
+            "bg": "#1a1d23",
+            "ratio": 6.64,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".card-foot",
+            "fontSize": 16,
+            "fg": "#f4f6fa",
+            "bg": "#232830",
+            "ratio": 13.69,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".chip",
+            "fontSize": 13,
+            "fg": "#93c5fd",
+            "bg": "#232830",
+            "ratio": 8.21,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".input",
+            "fontSize": 16,
+            "fg": "#f4f6fa",
+            "bg": "#0f1115",
+            "ratio": 17.47,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".label",
+            "fontSize": 12,
+            "fg": "#a3adbb",
+            "bg": "#1a1d23",
+            "ratio": 7.44,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".error",
+            "fontSize": 13,
+            "fg": "#f87171",
+            "bg": "#0f1115",
+            "ratio": 6.83,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".error-box",
+            "fontSize": 16,
+            "fg": "#fecaca",
+            "bg": "#7f1d1d",
+            "ratio": 6.93,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".tooltip",
+            "fontSize": 13,
+            "fg": "#dbeafe",
+            "bg": "#1e3a8a",
+            "ratio": 8.49,
+            "required": 4.5,
+            "pass": true
+          },
+          {
+            "selector": ".tag",
+            "fontSize": 12,
+            "fg": "#dbeafe",
+            "bg": "#1e3a8a",
+            "ratio": 8.49,
+            "required": 4.5,
+            "pass": true
+          }
+        ],
+        "unresolvedCount": 0,
+        "checkCount": 17,
+        "pairCount": 13,
+        "passCount": 17,
+        "failureCount": 0,
+        "failures": []
+      }
+    }
+  },
+  "timing": {
+    "when": "build",
+    "runtimeChecks": 0,
+    "checksPerBuild": 34,
+    "pairCount": 26,
+    "distinctPairs": [
+      "#0b1020|#60a5fa",
+      "#0f172a|#93c5fd",
+      "#111827|#e5e7eb",
+      "#111827|#f3f4f6",
+      "#111827|#ffffff",
+      "#1d4ed8|#e5e7eb",
+      "#2563eb|#f3f4f6",
+      "#2563eb|#ffffff",
+      "#5b6472|#f3f4f6",
+      "#60a5fa|#0f1115",
+      "#60a5fa|#1a1d23",
+      "#6b7280|#ffffff",
+      "#8b95a5|#0f1115",
+      "#93c5fd|#232830",
+      "#949494|#ffffff",
+      "#991b1b|#fee2e2",
+      "#a3adbb|#1a1d23",
+      "#a7b0bd|#0f1115",
+      "#b91c1c|#ffffff",
+      "#dbeafe|#1e3a8a",
+      "#f4f6fa|#0f1115",
+      "#f4f6fa|#1a1d23",
+      "#f4f6fa|#232830",
+      "#f87171|#0f1115",
+      "#fecaca|#7f1d1d",
+      "#ffffff|#2563eb"
+    ]
+  },
+  "cost": {
+    "hardcodedSites": 24,
+    "primaryManualSites": 1,
+    "secondaryManualSites": 2,
+    "perChangeManual": 3,
+    "lateFailuresBefore": 7,
+    "lateFailuresConsolidated": 3,
+    "options": [
+      {
+        "key": "all-token-plus-build-check",
+        "label": "全用变量 + 构建期自动检查",
+        "setupMinutes": 165,
+        "perChangeManual": 0,
+        "lateFailures": 0,
+        "consistencyCost": 0,
+        "firstShipMinutes": 165
+      },
+      {
+        "key": "per-component-tune",
+        "label": "每个组件各自调",
+        "setupMinutes": 0,
+        "perChangeManual": 3,
+        "lateFailures": 3,
+        "consistencyCost": 3,
+        "firstShipMinutes": 0
+      }
+    ],
+    "totals": {
+      "firstChange": {
+        "A": 165,
+        "B": 195
+      },
+      "horizon": {
+        "A": 165,
+        "B": 255,
+        "changes": 5
+      }
+    },
+    "ranking": {
+      "byConsistencyCost": [
+        "all-token-plus-build-check",
+        "per-component-tune"
+      ],
+      "byFirstShipSpeed": [
+        "per-component-tune",
+        "all-token-plus-build-check"
+      ],
+      "recommended": "all-token-plus-build-check",
+      "rationale": "一致性成本 A=0（改一个 token 全站跟随），B 每次要手改 3 处；B 只在「一次都没改过」时更快（搭建 0 分钟），第一次改主题 A=165 分钟就优于 B=195 分钟（B 的漏检返工更贵），5 次后 A=165 < B=255。"
+    }
+  },
+  "conclusions": [
+    {
+      "index": 1,
+      "id": "token-coverage",
+      "title": "变量化覆盖率",
+      "formula": "ratio = 变量化的颜色声明数 / 颜色声明总数",
+      "value": 1,
+      "gate": 0.95,
+      "band": [
+        0.76,
+        1.14
+      ],
+      "measured": {
+        "before": {
+          "total": 36,
+          "tokenized": 12,
+          "hardcoded": 24,
+          "ratio": 0.3333333333333333,
+          "sitesByFile": {
+            "app.css": {
+              "total": 8,
+              "tokenized": 4,
+              "ratio": 0.5
+            },
+            "button.css": {
+              "total": 5,
+              "tokenized": 3,
+              "ratio": 0.6
+            },
+            "card.css": {
+              "total": 10,
+              "tokenized": 3,
+              "ratio": 0.3
+            },
+            "form.css": {
+              "total": 9,
+              "tokenized": 2,
+              "ratio": 0.2222222222222222
+            },
+            "tooltip.css": {
+              "total": 4,
+              "tokenized": 0,
+              "ratio": 0
+            }
+          }
+        },
+        "consolidated": {
+          "total": 36,
+          "tokenized": 36,
+          "hardcoded": 0,
+          "ratio": 1,
+          "sitesByFile": {
+            "app.css": {
+              "total": 8,
+              "tokenized": 8,
+              "ratio": 1
+            },
+            "button.css": {
+              "total": 5,
+              "tokenized": 5,
+              "ratio": 1
+            },
+            "card.css": {
+              "total": 10,
+              "tokenized": 10,
+              "ratio": 1
+            },
+            "form.css": {
+              "total": 9,
+              "tokenized": 9,
+              "ratio": 1
+            },
+            "tooltip.css": {
+              "total": 4,
+              "tokenized": 4,
+              "ratio": 1
+            }
+          }
+        },
+        "final": {
+          "total": 36,
+          "tokenized": 36,
+          "hardcoded": 0,
+          "ratio": 1,
+          "sitesByFile": {
+            "app.css": {
+              "total": 8,
+              "tokenized": 8,
+              "ratio": 1
+            },
+            "button.css": {
+              "total": 5,
+              "tokenized": 5,
+              "ratio": 1
+            },
+            "card.css": {
+              "total": 10,
+              "tokenized": 10,
+              "ratio": 1
+            },
+            "form.css": {
+              "total": 9,
+              "tokenized": 9,
+              "ratio": 1
+            },
+            "tooltip.css": {
+              "total": 4,
+              "tokenized": 4,
+              "ratio": 1
+            }
+          }
+        }
+      },
+      "decision": "覆盖率 < 0.95 说明主题改一个值仍有局部不跟随；收拢后达到 1.0。",
+      "relativeError": 0
+    },
+    {
+      "index": 2,
+      "id": "contrast-threshold",
+      "title": "对比度阈值（按字号定出）",
+      "formula": "ratio = (L_hi + 0.05) / (L_lo + 0.05); 字号 < 18px → 4.5，≥ 18px → 3.0",
+      "value": 4.5,
+      "largeValue": 3,
+      "breakpointPx": 18,
+      "band": [
+        3.6,
+        5.3999999999999995
+      ],
+      "largeBand": [
+        2.4000000000000004,
+        3.5999999999999996
+      ],
+      "measured": {
+        "before": {
+          "light": {
+            "checks": [
+              {
+                "selector": "body",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#ffffff",
+                "ratio": 17.74,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".hero",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#ffffff",
+                "ratio": 17.74,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".hero-title",
+                "fontSize": 28,
+                "fg": "#949494",
+                "bg": "#ffffff",
+                "ratio": 3.03,
+                "required": 3,
+                "pass": true
+              },
+              {
+                "selector": ".promo",
+                "fontSize": 14,
+                "fg": "#6b7280",
+                "bg": "#ffffff",
+                "ratio": 4.83,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".btn",
+                "fontSize": 16,
+                "fg": "#ffffff",
+                "bg": "#2563eb",
+                "ratio": 5.17,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".btn-ghost",
+                "fontSize": 16,
+                "fg": "#2563eb",
+                "bg": "#ffffff",
+                "ratio": 5.17,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#f3f4f6",
+                "ratio": 16.12,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-sub",
+                "fontSize": 14,
+                "fg": "#4b5563",
+                "bg": "#f3f4f6",
+                "ratio": 6.87,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-legend",
+                "fontSize": 13,
+                "fg": "#2563eb",
+                "bg": "#f3f4f6",
+                "ratio": 4.7,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-foot",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#e5e7eb",
+                "ratio": 14.33,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".chip",
+                "fontSize": 13,
+                "fg": "#1e40af",
+                "bg": "#e5e7eb",
+                "ratio": 7.05,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".input",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#ffffff",
+                "ratio": 17.74,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".label",
+                "fontSize": 12,
+                "fg": "#5b6472",
+                "bg": "#f3f4f6",
+                "ratio": 5.44,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".error",
+                "fontSize": 13,
+                "fg": "#b91c1c",
+                "bg": "#ffffff",
+                "ratio": 6.47,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".error-box",
+                "fontSize": 16,
+                "fg": "#991b1b",
+                "bg": "#fee2e2",
+                "ratio": 6.8,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".tooltip",
+                "fontSize": 13,
+                "fg": "#374151",
+                "bg": "#93c5fd",
+                "ratio": 5.72,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".tag",
+                "fontSize": 12,
+                "fg": "#0f172a",
+                "bg": "#93c5fd",
+                "ratio": 9.9,
+                "required": 4.5,
+                "pass": true
+              }
+            ],
+            "unresolvedCount": 0,
+            "checkCount": 17,
+            "pairCount": 15,
+            "passCount": 17,
+            "failureCount": 0,
+            "failures": []
+          },
+          "dark": {
+            "checks": [
+              {
+                "selector": "body",
+                "fontSize": 16,
+                "fg": "#f4f6fa",
+                "bg": "#0f1115",
+                "ratio": 17.47,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".hero",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#ffffff",
+                "ratio": 17.74,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".hero-title",
+                "fontSize": 28,
+                "fg": "#949494",
+                "bg": "#0f1115",
+                "ratio": 6.23,
+                "required": 3,
+                "pass": true
+              },
+              {
+                "selector": ".promo",
+                "fontSize": 14,
+                "fg": "#6b7280",
+                "bg": "#0f1115",
+                "ratio": 3.91,
+                "required": 4.5,
+                "pass": false
+              },
+              {
+                "selector": ".btn",
+                "fontSize": 16,
+                "fg": "#ffffff",
+                "bg": "#60a5fa",
+                "ratio": 2.54,
+                "required": 4.5,
+                "pass": false
+              },
+              {
+                "selector": ".btn-ghost",
+                "fontSize": 16,
+                "fg": "#60a5fa",
+                "bg": "#0f1115",
+                "ratio": 7.43,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#1a1d23",
+                "ratio": 1.05,
+                "required": 4.5,
+                "pass": false
+              },
+              {
+                "selector": ".card-sub",
+                "fontSize": 14,
+                "fg": "#4b5563",
+                "bg": "#1a1d23",
+                "ratio": 2.23,
+                "required": 4.5,
+                "pass": false
+              },
+              {
+                "selector": ".card-legend",
+                "fontSize": 13,
+                "fg": "#2563eb",
+                "bg": "#1a1d23",
+                "ratio": 3.27,
+                "required": 4.5,
+                "pass": false
+              },
+              {
+                "selector": ".card-foot",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#e5e7eb",
+                "ratio": 14.33,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".chip",
+                "fontSize": 13,
+                "fg": "#1e40af",
+                "bg": "#e5e7eb",
+                "ratio": 7.05,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".input",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#ffffff",
+                "ratio": 17.74,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".label",
+                "fontSize": 12,
+                "fg": "#5b6472",
+                "bg": "#1a1d23",
+                "ratio": 2.82,
+                "required": 4.5,
+                "pass": false
+              },
+              {
+                "selector": ".error",
+                "fontSize": 13,
+                "fg": "#b91c1c",
+                "bg": "#0f1115",
+                "ratio": 2.92,
+                "required": 4.5,
+                "pass": false
+              },
+              {
+                "selector": ".error-box",
+                "fontSize": 16,
+                "fg": "#991b1b",
+                "bg": "#fee2e2",
+                "ratio": 6.8,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".tooltip",
+                "fontSize": 13,
+                "fg": "#374151",
+                "bg": "#93c5fd",
+                "ratio": 5.72,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".tag",
+                "fontSize": 12,
+                "fg": "#0f172a",
+                "bg": "#93c5fd",
+                "ratio": 9.9,
+                "required": 4.5,
+                "pass": true
+              }
+            ],
+            "unresolvedCount": 0,
+            "checkCount": 17,
+            "pairCount": 16,
+            "passCount": 10,
+            "failureCount": 7,
+            "failures": [
+              {
+                "selector": ".promo",
+                "fg": "#6b7280",
+                "bg": "#0f1115",
+                "fontSize": 14,
+                "ratio": 3.91,
+                "required": 4.5
+              },
+              {
+                "selector": ".btn",
+                "fg": "#ffffff",
+                "bg": "#60a5fa",
+                "fontSize": 16,
+                "ratio": 2.54,
+                "required": 4.5
+              },
+              {
+                "selector": ".card",
+                "fg": "#111827",
+                "bg": "#1a1d23",
+                "fontSize": 16,
+                "ratio": 1.05,
+                "required": 4.5
+              },
+              {
+                "selector": ".card-sub",
+                "fg": "#4b5563",
+                "bg": "#1a1d23",
+                "fontSize": 14,
+                "ratio": 2.23,
+                "required": 4.5
+              },
+              {
+                "selector": ".card-legend",
+                "fg": "#2563eb",
+                "bg": "#1a1d23",
+                "fontSize": 13,
+                "ratio": 3.27,
+                "required": 4.5
+              },
+              {
+                "selector": ".label",
+                "fg": "#5b6472",
+                "bg": "#1a1d23",
+                "fontSize": 12,
+                "ratio": 2.82,
+                "required": 4.5
+              },
+              {
+                "selector": ".error",
+                "fg": "#b91c1c",
+                "bg": "#0f1115",
+                "fontSize": 13,
+                "ratio": 2.92,
+                "required": 4.5
+              }
+            ]
+          }
+        },
+        "consolidated": {
+          "light": {
+            "checks": [
+              {
+                "selector": "body",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#ffffff",
+                "ratio": 17.74,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".hero",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#ffffff",
+                "ratio": 17.74,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".hero-title",
+                "fontSize": 28,
+                "fg": "#949494",
+                "bg": "#ffffff",
+                "ratio": 3.03,
+                "required": 3,
+                "pass": true
+              },
+              {
+                "selector": ".promo",
+                "fontSize": 14,
+                "fg": "#6b7280",
+                "bg": "#ffffff",
+                "ratio": 4.83,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".btn",
+                "fontSize": 16,
+                "fg": "#ffffff",
+                "bg": "#2563eb",
+                "ratio": 5.17,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".btn-ghost",
+                "fontSize": 16,
+                "fg": "#2563eb",
+                "bg": "#ffffff",
+                "ratio": 5.17,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#f3f4f6",
+                "ratio": 16.12,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-sub",
+                "fontSize": 14,
+                "fg": "#6b7280",
+                "bg": "#f3f4f6",
+                "ratio": 4.39,
+                "required": 4.5,
+                "pass": false
+              },
+              {
+                "selector": ".card-legend",
+                "fontSize": 13,
+                "fg": "#2563eb",
+                "bg": "#f3f4f6",
+                "ratio": 4.7,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-foot",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#e5e7eb",
+                "ratio": 14.33,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".chip",
+                "fontSize": 13,
+                "fg": "#2563eb",
+                "bg": "#e5e7eb",
+                "ratio": 4.17,
+                "required": 4.5,
+                "pass": false
+              },
+              {
+                "selector": ".input",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#ffffff",
+                "ratio": 17.74,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".label",
+                "fontSize": 12,
+                "fg": "#5b6472",
+                "bg": "#f3f4f6",
+                "ratio": 5.44,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".error",
+                "fontSize": 13,
+                "fg": "#b91c1c",
+                "bg": "#ffffff",
+                "ratio": 6.47,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".error-box",
+                "fontSize": 16,
+                "fg": "#991b1b",
+                "bg": "#fee2e2",
+                "ratio": 6.8,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".tooltip",
+                "fontSize": 13,
+                "fg": "#5b6472",
+                "bg": "#93c5fd",
+                "ratio": 3.32,
+                "required": 4.5,
+                "pass": false
+              },
+              {
+                "selector": ".tag",
+                "fontSize": 12,
+                "fg": "#0f172a",
+                "bg": "#93c5fd",
+                "ratio": 9.9,
+                "required": 4.5,
+                "pass": true
+              }
+            ],
+            "unresolvedCount": 0,
+            "checkCount": 17,
+            "pairCount": 15,
+            "passCount": 14,
+            "failureCount": 3,
+            "failures": [
+              {
+                "selector": ".card-sub",
+                "fg": "#6b7280",
+                "bg": "#f3f4f6",
+                "fontSize": 14,
+                "ratio": 4.39,
+                "required": 4.5
+              },
+              {
+                "selector": ".chip",
+                "fg": "#2563eb",
+                "bg": "#e5e7eb",
+                "fontSize": 13,
+                "ratio": 4.17,
+                "required": 4.5
+              },
+              {
+                "selector": ".tooltip",
+                "fg": "#5b6472",
+                "bg": "#93c5fd",
+                "fontSize": 13,
+                "ratio": 3.32,
+                "required": 4.5
+              }
+            ]
+          },
+          "dark": {
+            "checks": [
+              {
+                "selector": "body",
+                "fontSize": 16,
+                "fg": "#f4f6fa",
+                "bg": "#0f1115",
+                "ratio": 17.47,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".hero",
+                "fontSize": 16,
+                "fg": "#f4f6fa",
+                "bg": "#0f1115",
+                "ratio": 17.47,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".hero-title",
+                "fontSize": 28,
+                "fg": "#a7b0bd",
+                "bg": "#0f1115",
+                "ratio": 8.63,
+                "required": 3,
+                "pass": true
+              },
+              {
+                "selector": ".promo",
+                "fontSize": 14,
+                "fg": "#8b95a5",
+                "bg": "#0f1115",
+                "ratio": 6.24,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".btn",
+                "fontSize": 16,
+                "fg": "#0b1020",
+                "bg": "#60a5fa",
+                "ratio": 7.45,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".btn-ghost",
+                "fontSize": 16,
+                "fg": "#60a5fa",
+                "bg": "#0f1115",
+                "ratio": 7.43,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card",
+                "fontSize": 16,
+                "fg": "#f4f6fa",
+                "bg": "#1a1d23",
+                "ratio": 15.6,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-sub",
+                "fontSize": 14,
+                "fg": "#8b95a5",
+                "bg": "#1a1d23",
+                "ratio": 5.58,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-legend",
+                "fontSize": 13,
+                "fg": "#60a5fa",
+                "bg": "#1a1d23",
+                "ratio": 6.64,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-foot",
+                "fontSize": 16,
+                "fg": "#f4f6fa",
+                "bg": "#232830",
+                "ratio": 13.69,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".chip",
+                "fontSize": 13,
+                "fg": "#60a5fa",
+                "bg": "#232830",
+                "ratio": 5.83,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".input",
+                "fontSize": 16,
+                "fg": "#f4f6fa",
+                "bg": "#0f1115",
+                "ratio": 17.47,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".label",
+                "fontSize": 12,
+                "fg": "#a3adbb",
+                "bg": "#1a1d23",
+                "ratio": 7.44,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".error",
+                "fontSize": 13,
+                "fg": "#f87171",
+                "bg": "#0f1115",
+                "ratio": 6.83,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".error-box",
+                "fontSize": 16,
+                "fg": "#fecaca",
+                "bg": "#7f1d1d",
+                "ratio": 6.93,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".tooltip",
+                "fontSize": 13,
+                "fg": "#a3adbb",
+                "bg": "#1e3a8a",
+                "ratio": 4.56,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".tag",
+                "fontSize": 12,
+                "fg": "#dbeafe",
+                "bg": "#1e3a8a",
+                "ratio": 8.49,
+                "required": 4.5,
+                "pass": true
+              }
+            ],
+            "unresolvedCount": 0,
+            "checkCount": 17,
+            "pairCount": 15,
+            "passCount": 17,
+            "failureCount": 0,
+            "failures": []
+          }
+        },
+        "final": {
+          "light": {
+            "checks": [
+              {
+                "selector": "body",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#ffffff",
+                "ratio": 17.74,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".hero",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#ffffff",
+                "ratio": 17.74,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".hero-title",
+                "fontSize": 28,
+                "fg": "#949494",
+                "bg": "#ffffff",
+                "ratio": 3.03,
+                "required": 3,
+                "pass": true
+              },
+              {
+                "selector": ".promo",
+                "fontSize": 14,
+                "fg": "#6b7280",
+                "bg": "#ffffff",
+                "ratio": 4.83,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".btn",
+                "fontSize": 16,
+                "fg": "#ffffff",
+                "bg": "#2563eb",
+                "ratio": 5.17,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".btn-ghost",
+                "fontSize": 16,
+                "fg": "#2563eb",
+                "bg": "#ffffff",
+                "ratio": 5.17,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#f3f4f6",
+                "ratio": 16.12,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-sub",
+                "fontSize": 14,
+                "fg": "#5b6472",
+                "bg": "#f3f4f6",
+                "ratio": 5.44,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-legend",
+                "fontSize": 13,
+                "fg": "#2563eb",
+                "bg": "#f3f4f6",
+                "ratio": 4.7,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-foot",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#e5e7eb",
+                "ratio": 14.33,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".chip",
+                "fontSize": 13,
+                "fg": "#1d4ed8",
+                "bg": "#e5e7eb",
+                "ratio": 5.41,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".input",
+                "fontSize": 16,
+                "fg": "#111827",
+                "bg": "#ffffff",
+                "ratio": 17.74,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".label",
+                "fontSize": 12,
+                "fg": "#5b6472",
+                "bg": "#f3f4f6",
+                "ratio": 5.44,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".error",
+                "fontSize": 13,
+                "fg": "#b91c1c",
+                "bg": "#ffffff",
+                "ratio": 6.47,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".error-box",
+                "fontSize": 16,
+                "fg": "#991b1b",
+                "bg": "#fee2e2",
+                "ratio": 6.8,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".tooltip",
+                "fontSize": 13,
+                "fg": "#0f172a",
+                "bg": "#93c5fd",
+                "ratio": 9.9,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".tag",
+                "fontSize": 12,
+                "fg": "#0f172a",
+                "bg": "#93c5fd",
+                "ratio": 9.9,
+                "required": 4.5,
+                "pass": true
+              }
+            ],
+            "unresolvedCount": 0,
+            "checkCount": 17,
+            "pairCount": 13,
+            "passCount": 17,
+            "failureCount": 0,
+            "failures": []
+          },
+          "dark": {
+            "checks": [
+              {
+                "selector": "body",
+                "fontSize": 16,
+                "fg": "#f4f6fa",
+                "bg": "#0f1115",
+                "ratio": 17.47,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".hero",
+                "fontSize": 16,
+                "fg": "#f4f6fa",
+                "bg": "#0f1115",
+                "ratio": 17.47,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".hero-title",
+                "fontSize": 28,
+                "fg": "#a7b0bd",
+                "bg": "#0f1115",
+                "ratio": 8.63,
+                "required": 3,
+                "pass": true
+              },
+              {
+                "selector": ".promo",
+                "fontSize": 14,
+                "fg": "#8b95a5",
+                "bg": "#0f1115",
+                "ratio": 6.24,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".btn",
+                "fontSize": 16,
+                "fg": "#0b1020",
+                "bg": "#60a5fa",
+                "ratio": 7.45,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".btn-ghost",
+                "fontSize": 16,
+                "fg": "#60a5fa",
+                "bg": "#0f1115",
+                "ratio": 7.43,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card",
+                "fontSize": 16,
+                "fg": "#f4f6fa",
+                "bg": "#1a1d23",
+                "ratio": 15.6,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-sub",
+                "fontSize": 14,
+                "fg": "#a3adbb",
+                "bg": "#1a1d23",
+                "ratio": 7.44,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-legend",
+                "fontSize": 13,
+                "fg": "#60a5fa",
+                "bg": "#1a1d23",
+                "ratio": 6.64,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".card-foot",
+                "fontSize": 16,
+                "fg": "#f4f6fa",
+                "bg": "#232830",
+                "ratio": 13.69,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".chip",
+                "fontSize": 13,
+                "fg": "#93c5fd",
+                "bg": "#232830",
+                "ratio": 8.21,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".input",
+                "fontSize": 16,
+                "fg": "#f4f6fa",
+                "bg": "#0f1115",
+                "ratio": 17.47,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".label",
+                "fontSize": 12,
+                "fg": "#a3adbb",
+                "bg": "#1a1d23",
+                "ratio": 7.44,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".error",
+                "fontSize": 13,
+                "fg": "#f87171",
+                "bg": "#0f1115",
+                "ratio": 6.83,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".error-box",
+                "fontSize": 16,
+                "fg": "#fecaca",
+                "bg": "#7f1d1d",
+                "ratio": 6.93,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".tooltip",
+                "fontSize": 13,
+                "fg": "#dbeafe",
+                "bg": "#1e3a8a",
+                "ratio": 8.49,
+                "required": 4.5,
+                "pass": true
+              },
+              {
+                "selector": ".tag",
+                "fontSize": 12,
+                "fg": "#dbeafe",
+                "bg": "#1e3a8a",
+                "ratio": 8.49,
+                "required": 4.5,
+                "pass": true
+              }
+            ],
+            "unresolvedCount": 0,
+            "checkCount": 17,
+            "pairCount": 13,
+            "passCount": 17,
+            "failureCount": 0,
+            "failures": []
+          }
+        }
+      },
+      "decision": "收拢后 light 4 条判红、dark 1 条判红；改引用 + 改一处 token 值后两个主题 0 条。",
+      "relativeError": 0
+    },
+    {
+      "index": 3,
+      "id": "check-timing",
+      "title": "检查时机与组合数",
+      "formula": "检查时机 = 构建期；组合数 = 去重后的 (前景, 背景) 颜色对数",
+      "value": 26,
+      "band": [
+        20.8,
+        31.2
+      ],
+      "when": "build",
+      "runtimeChecks": 0,
+      "checksPerBuild": 34,
+      "decision": "构建期把全部颜色对跑一遍；运行时 0 次检查，首屏不为审计付出成本。",
+      "relativeError": 0
+    }
+  ],
+  "determinism": {
+    "sameTableTwice": true,
+    "cycle": [
+      "dark",
+      "light",
+      "dark",
+      "light"
+    ],
+    "stableLight": true,
+    "stableDark": true
+  }
+}
