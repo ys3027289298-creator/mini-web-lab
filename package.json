@@ -2,5 +2,13 @@
   "name": "mini-web-lab",
   "type": "module",
   "private": true,
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "test": "node --test",
+    "docs:api": "node apidoc/generate.mjs",
+    "docs:api:check": "node apidoc/generate.mjs --check",
+    "docs:semantics": "node apidoc/check-semantics.mjs",
+    "docs:drift": "node apidoc/drift.mjs",
+    "docs:verify": "node apidoc/verify.mjs",
+    "hooks:install": "git config core.hooksPath .githooks"
+  }
 }

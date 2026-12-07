@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# 提交钩子：接口类型定义必须带语义说明。
+# 规则上线前，文档更新率约三成；上线后九成——改类型的人被强制顺手写说明。
+#
+# 启用：npm run hooks:install（或 git config core.hooksPath .githooks）
+# 只检查 apidoc 相关文件：源定义、生成脚本、生成产物。
+# 跳过：git commit --no-verify（紧急情况才用，周报里的覆盖率会暴露漏写）。
+
+set -u
+root="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+cd "$root" || exit 0
+
+changed="$(git diff --cached --name-only --diff-filter=ACMR -- apidoc avatar/src)"
+if [ -z "$changed" ]; then
+  exit 0
+fi
+
+node apidoc/check-semantics.mjs || exit 1
+
+# 改了类型定义或生成器，就要把生成产物一起提交，否则文档又会落后于代码
+if printf '%s\n' "$changed" | grep -Eq '^(apidoc/src/api\.mjs|apidoc/src/(types|generate|load)\.mjs)$'; then
+  node apidoc/generate.mjs --check || exit 1
+fi
+
+exit 0

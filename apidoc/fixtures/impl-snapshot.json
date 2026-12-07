@@ -1,0 +1,15 @@
+{
+  "capturedAt": "2026-12-07",
+  "note": "真实接口的抓包快照，用于每周的文档差异核算。字段数组只记顶层字段名，嵌套信息放 responseNotes。",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/avatar/upload",
+      "requestFields": ["file", "signature"],
+      "responseFields": ["avatars"],
+      "responseNotes": {
+        "avatars": "array of { size, link }; size 为 null 表示该元素就是原图"
+      }
+    }
+  ]
+}

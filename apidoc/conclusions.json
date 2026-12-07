@@ -1,0 +1,96 @@
+{
+  "task": "api docs from type definitions: structural generation + semantic comments + drift check",
+  "node": "v18.19.1",
+  "generatedBy": "apidoc/verify.mjs",
+  "source": "apidoc/src/api.mjs",
+  "checks": 14,
+  "failures": [],
+  "conclusions": [
+    {
+      "id": "legacy-doc-drift",
+      "rule": "differenceCount = fieldRenameOrLoneFieldPairs + methodMismatch",
+      "formulaInWords": "文档与实现的差异条数 = 两边不同名字段按序配对的条数（多出的单边字段各算一条），加上方法不一致的条数",
+      "count": 3,
+      "diffs": [
+        {
+          "kind": "method",
+          "path": "/api/avatar/upload",
+          "field": "method",
+          "detail": "文档 GET，实现 POST"
+        },
+        {
+          "kind": "field",
+          "path": "/api/avatar/upload",
+          "section": "request",
+          "docField": "sign",
+          "implField": "signature",
+          "field": "signature",
+          "detail": "request: 文档叫 sign，实现叫 signature",
+          "nestedNotes": null
+        },
+        {
+          "kind": "field",
+          "path": "/api/avatar/upload",
+          "section": "response",
+          "docField": "url",
+          "implField": "avatars",
+          "field": "avatars",
+          "detail": "response: 文档叫 url，实现叫 avatars",
+          "nestedNotes": "array of { size, link }; size 为 null 表示该元素就是原图"
+        }
+      ],
+      "legacyFile": "apidoc/fixtures/legacy.md",
+      "implSnapshot": "apidoc/fixtures/impl-snapshot.json"
+    },
+    {
+      "id": "generated-from-types",
+      "rule": "structure generation is a pure function of the type definitions",
+      "endpoint": "POST /api/avatar/upload",
+      "structures": {
+        "request": [
+          "file",
+          "signature"
+        ],
+        "response": [
+          "avatars",
+          "avatars[].size",
+          "avatars[].link"
+        ],
+        "requestTypes": {
+          "file": "binary",
+          "signature": "string"
+        },
+        "responseTypes": {
+          "avatars": "array<object>",
+          "avatars[].size": "string | null",
+          "avatars[].link": "string"
+        }
+      },
+      "renderedBytes": 2125,
+      "renderedShaLike": "2125 chars / 94 lines"
+    },
+    {
+      "id": "semantic-coverage",
+      "rule": "every nullable field must carry a @field note stating when it is null",
+      "totals": {
+        "endpoints": 3,
+        "withSummary": 3,
+        "nullableFields": 2,
+        "nullableCovered": 2,
+        "coverage": 1
+      },
+      "negativeCase": {
+        "removed": "response.avatars[].size",
+        "ok": false,
+        "codes": [
+          "missing_nullable_note"
+        ]
+      }
+    },
+    {
+      "id": "deterministic-drift",
+      "rule": "same doc + same snapshot -> same diff",
+      "identical": true
+    }
+  ]
+}
